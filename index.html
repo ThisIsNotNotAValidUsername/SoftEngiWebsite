@@ -66,22 +66,22 @@
         </div>
 
         <script>
-            SceneManager.currentScene = new FlappyBirdMainScene()
-            // A list of extra layers in the game, default layers are "default" and "UI"
-            // later layers are drawn first
-            const layers = ["player", "object", "CustomUI"]
-
-            // Collision Layers describe which layers should interact with each other
-            // Defined as a list of lists where each pair will interact with each other
-
-            // Note: Bug where when attempting to get a layer to interact with itself, it does not work
-            const collisionLayers = [["player", "object"]]
-            // const collisionLayers = [["player", "enemy"], ["playerWeapon", "enemy"], ["enemy", "enemy"]]
-            const aspectRatio = 1
-            const cameraWidth = 1000
-            const options = { layers: layers, collisionLayers: collisionLayers, aspectRatio: aspectRatio, cameraWidth: cameraWidth }
-
             function startGame() {
+                SceneManager.currentScene = new FlappyBirdMainScene()
+                // A list of extra layers in the game, default layers are "default" and "UI"
+                // later layers are drawn first
+                const layers = ["player", "object", "CustomUI"]
+
+                // Collision Layers describe which layers should interact with each other
+                // Defined as a list of lists where each pair will interact with each other
+
+                // Note: Bug where when attempting to get a layer to interact with itself, it does not work
+                const collisionLayers = [["player", "object"]]
+                // const collisionLayers = [["player", "enemy"], ["playerWeapon", "enemy"], ["enemy", "enemy"]]
+                const aspectRatio = 1
+                const cameraWidth = 1000
+                const options = { layers: layers, collisionLayers: collisionLayers, aspectRatio: aspectRatio, cameraWidth: cameraWidth }
+            
                 Engine.start(options)
             }
         </script>
