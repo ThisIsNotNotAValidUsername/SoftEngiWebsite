@@ -1,0 +1,136 @@
+// This file is here to give a centralized area with the functions each class has, organized by liklihood of use
+// Note to self: Do not forget broadcasted functions as they are not immediately visible
+
+
+
+GameObject
+    constructor(name)
+    addComponent(component, options)
+    sendMessage(message, args)        // Only tells parent
+    broadcastMessage(message, args)   // Tells parent & children
+    update()                          // Tells components to update
+    draw()
+    destroy()                         // Marks gameObject for destruction
+    getComponent(type)                // Returns component of 'type'
+    getComponents(type)               // Returns list of components 'type'
+    get transform()
+    find(name)                        // Returns the gameobject with the name 'name'
+    onDestroy()                       // What to-do when marked for destruction
+
+    Collidable
+        onMouseOver()
+        onMouseEnter()
+        onMouseExit()
+        onMouseDown()
+        onMouseUp()
+        onMouseUpAsButton()
+        onMouseDrag()
+
+    RigidBody
+        onTriggerStay()
+        onTriggerEnter()
+        onTriggerExit()
+        onCollisionStay()
+        onCollisionEnter()
+        onCollisionExit()
+
+SceneManager
+    currentScene
+    nextScene
+
+    update() {
+        // Swaps currentScene with newScene if newScene exists
+    }
+    loadScene(newScene, additive=false) {
+        // Loads a new scene that is passed into it,
+        // additive scenes load the previous scene into itself. 
+        // Useful for menus
+    }
+    getActiveScene(){
+        // Getter
+    }
+
+Scene
+    gameObjects = []                  // All gameobjects in the Scene
+    lastFrameMouseCollisions = []
+    lastFrameCollisions = []
+    previousMouseDowns = []           // Mouse buttons down the previous frame
+
+    instantiate(gameObject, position) // Creates a new gameObject at position
+
+Input
+    keysDown = []
+    keysDownThisFrame = []
+    keysUpThisFrame = []
+
+    mousePosition
+    mousePositionLastFrame
+    mousePositionDelta
+
+    mouseButtonsDown = []
+    mouseButtonsDownThisFrame = []
+    mouseButtonsUpThisFrame = []
+
+    keyDown(event)           // Populates keysDown & keysDownThisFrame
+    keyUp(event)             // Populates keysUpThisFrame
+    mouseDown(event)         // Populates mouseButtsDown & mouseButtonsDownThisFrame
+    mouseUp(event)           // Populates mouseButtonsUpThisFrame
+    mouseMove(event)         // Updates mousePosition
+
+    update() {
+        // Clears all *ThisFrame lists
+        // Calculates mousePositionDelta
+        // Updates mousePositionLastFrame
+    }
+
+Time
+    deltaTime
+    timeScale    // deltaTime modifier
+    time         // Time since game start
+    frameCount   // Frames since game start
+
+    update() {
+        // increments time & frameCount
+    }
+
+Vector2
+    constructor(x, y) // Sets the x & y variables of the Vector2
+
+    // Standard Math
+    add(other) returns Vector2        // Addition with another Vector2
+    subtract(other) returns Vector2   // Subtraction with another Vector2
+    dot(other) returns Vector2        // Multiplication with another Vector2
+    times(scalar) returns Vector2     // Multiplication with a single #
+
+    plusEquals(other)                 // Addition with another Vector2, applies to the current Vector2
+
+    // Other Stuff
+    orthogonal returns Vector2
+    get magnitude returns float/long/decimalNum
+    normalized() returns Vector2
+    clone() returns Vector2           // Creates a copy of the current Vector2
+
+
+Collisions
+    // Write all the functions or only the important ones?
+    isCollisionPointGameObjectGameObject(a, b) {
+        // Takes 2 gameObjects a & b and returns the shortest distance for them to no longer be in collision.
+        // Use the returned value to push the objects out of each other.
+        // If the returned value does not exist, they are not in collision.
+    }
+
+Component
+    get transform() {
+        // Getter
+    }
+
+Engine
+    canvas
+    ctx
+    lastTimestamp
+
+    start()
+    gameLoop()
+    update()
+    draw()
+    generateCirclePoints(radius, numPoints, rotation = 0) returns list of Vector2's  // Makes a circle, rotation is in degrees

@@ -1,0 +1,14 @@
+Standard Architecture for Games
+ - An Engine has a collection of Scenes.
+ - A Scene has a collection of Game Objects
+ - A Game Object has a collection of Components
+
+Components
+ - Store variables
+ - In charge of start, update, and draw
+
+ Game Objects
+  - Has a Transform
+     - Contains Scale
+     - Contains Position
+     - Contains Roation
