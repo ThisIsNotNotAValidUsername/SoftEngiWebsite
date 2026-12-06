@@ -54,6 +54,16 @@
 
         <!-- Make a login page and implement backend & frontend communication -->
         <script src="script.js"></script>
+        
+        <div id="loginDiv">
+            <center>
+                <h1>Enter your flappy bird username</h1>
+                <br>
+                <textarea id="user"></textarea>
+                <br>
+                <button id="userLogin" onclick="Login()">Submit Username</button>
+            </center>
+        </div>
 
         <script>
             SceneManager.currentScene = new FlappyBirdMainScene()
@@ -70,7 +80,10 @@
             const aspectRatio = 1
             const cameraWidth = 1000
             const options = { layers: layers, collisionLayers: collisionLayers, aspectRatio: aspectRatio, cameraWidth: cameraWidth }
-            Engine.start(options)
+
+            function startGame() {
+                Engine.start(options)
+            }
         </script>
     </body>
 </html>

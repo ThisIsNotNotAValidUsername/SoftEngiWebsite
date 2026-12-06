@@ -41,6 +41,19 @@ class FlappyBirdEndComponent extends Component {
             FlappyBirdGlobals.highScore = FlappyBirdGlobals.points
         }
 
+        // Update the player's high score in the backend
+        if (user) {
+            updatePlayerHighScore(user, FlappyBirdGlobals.highScore)
+                .then(updatedPlayer => {
+                    console.log("Player high score updated:", updatedPlayer);
+                }
+                )
+                .catch(error => {
+                    console.error("Error updating player high score:", error);
+                }
+            );
+        }
+
         let yOffset = 0
         let xOffset = 0
 
